@@ -22,7 +22,10 @@
 - 새 기능: `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/tdd`
 - 버그: `/diagnosing-bugs`
 - 모든 변경은 `develop`에서 만든 기능 브랜치(`feature/...`)에서 작업하고 `develop`으로 PR을 올립니다. `develop`과 `master`에 직접 push하지 마세요.
-- 브랜치 이름은 `feature/hhs-<이슈번호>_<짧은_설명>` 형식입니다. 예: `feature/hhs-1_install_matt_skills`. 작업 전에 GitHub 이슈를 먼저 만들고 그 번호를 씁니다.
+- 브랜치 이름은 `feature/hhs-<이슈번호>_<짧은_설명>` 형식입니다. 예: `feature/hhs-1_install_matt_skills`.
+- 작업 순서: 이슈 생성 → 브랜치 → 커밋 → push → PR(`--base develop`, 본문에 `Closes #<이슈번호>`) → 사용자가 변경 내용을 자기 말로 설명 → 병합
+- 커밋 메시지 제목은 영어로, Conventional Commits 형식(`feat:`, `fix:`, `chore:`, `docs:`, `test:`)으로 쓰고 끝에 `(#<이슈번호>)`를 붙입니다. 본문은 한국어나 영어 모두 됩니다.
+- 병합은 Merge commit만 씁니다: `gh pr merge <PR번호> --merge`. 병합 후 `git switch develop` → `git pull --prune`.
 - `master`는 릴리스 전용입니다. `develop` → `master` 병합은 사용자가 직접 결정합니다.
 - PR은 작게 유지하세요. 기능 하나, 이유 하나.
 
@@ -46,6 +49,16 @@
 ## 주의할 동작
 
 - `domain-modeling` 스킬은 기준에 못 미치는 ADR을 삭제할 수 있습니다. ADR을 삭제하기 전에는 반드시 사용자에게 확인하세요.
+
+## Agent skills
+
+### Issue tracker
+
+이슈는 GitHub Issues(`devHHS/learning-log`)에서 `gh` CLI로 관리합니다. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+single-context: 루트의 `GLOSSARY.md`와 `docs/adr/`. See `docs/agents/domain.md`.
 
 ## 참조 문서
 
