@@ -22,6 +22,7 @@
 - 새 기능: `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/tdd`
 - 버그: `/diagnosing-bugs`
 - 모든 변경은 `develop`에서 만든 기능 브랜치(`feature/...`)에서 작업하고 `develop`으로 PR을 올립니다. `develop`과 `master`에 직접 push하지 마세요.
+- 브랜치 이름은 `feature/hhs-<이슈번호>_<짧은_설명>` 형식입니다. 예: `feature/hhs-1_install_matt_skills`. 작업 전에 GitHub 이슈를 먼저 만들고 그 번호를 씁니다.
 - `master`는 릴리스 전용입니다. `develop` → `master` 병합은 사용자가 직접 결정합니다.
 - PR은 작게 유지하세요. 기능 하나, 이유 하나.
 
