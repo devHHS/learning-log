@@ -1,0 +1,31 @@
+# EditorConfig: 편집기와 IDE가 공통으로 따르는 기본 서식 규칙
+# https://editorconfig.org
+
+# 이 파일이 최상위 설정입니다. 상위 폴더의 .editorconfig는 찾지 않습니다.
+root = true
+
+# 모든 파일의 기본값
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 140
+
+# YAML: 2칸 들여쓰기가 업계 관례입니다.
+[*.{yml,yaml}]
+indent_size = 2
+
+# Markdown: 줄 끝 공백 두 칸이 줄바꿈 문법이므로 지우지 않습니다.
+[*.md]
+trim_trailing_whitespace = false
+
+# Windows 배치 파일(mvnw.cmd)은 CRLF 줄바꿈이 필요합니다.
+[*.{cmd,bat}]
+end_of_line = crlf
+
+# Makefile은 탭 들여쓰기가 문법입니다.
+[Makefile]
+indent_style = tab
