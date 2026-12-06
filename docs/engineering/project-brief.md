@@ -87,5 +87,5 @@
 
 - [x] **1일차:** GitHub 공개 저장소 생성, Quarkus 프로젝트 뼈대 생성, `develop`·`master` 브랜치 보호(PR 필수, CI 필수), 기본 브랜치를 `develop`으로 설정
 - [x] **2일차:** Matt 스킬 선택 설치, `/setup-matt-pocock-skills`, AGENTS.md와 이 문서를 저장소에 추가
-- [ ] **3일차:** GitHub Actions CI (빌드와 테스트), `scripts/verify.sh`, PR 템플릿 (테스트 증거, 위험, 되돌리는 방법)
+- [x] **3일차:** GitHub Actions CI (빌드와 테스트), `scripts/verify.sh`, PR 템플릿 (테스트 증거, 위험, 되돌리는 방법)
 - [ ] **4~5일차:** 첫 기능 '학습 기록 저장과 조회'. `/grill-with-docs`로 요구사항 정리, `/tdd`로 테스트부터 작성. Oracle은 Quarkus Dev Services로 실행
