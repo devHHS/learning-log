@@ -68,4 +68,4 @@ single-context: 루트의 `GLOSSARY.md`와 `docs/adr/`. See `docs/agents/domain.
 
 ## 현재 상태
 
-- `scripts/verify.sh`와 CI는 아직 없습니다. 1주차 3일차에 만듭니다. 그 전에는 `./mvnw verify`로 검증하세요.
+- CI(GitHub Actions)와 `scripts/verify.sh`가 있습니다. 작업 중엔 `quick`, PR 전엔 `full`을 실행하세요.
