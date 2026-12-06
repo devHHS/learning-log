@@ -4,6 +4,19 @@ This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
 
+## Development setup
+
+After cloning, enable the shared Git hooks once:
+
+```shell script
+git config core.hooksPath .githooks
+```
+
+The `commit-msg` hook rejects commits whose subject does not match `hhs-<issue> <type>: <description>`
+(for example `hhs-13 chore: add commit-msg hook`), and commits directly on `develop` or `master`.
+
+Verify your changes with `./scripts/verify.sh quick` while working and `./scripts/verify.sh full` before a PR.
+
 ## Running the application in dev mode
 
 You can run your application in dev mode that enables live coding using:

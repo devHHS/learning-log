@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Git commit-msg hook: check the commit message format
+# Git commit-msg 훅: 커밋 메시지 형식 검사
+#
+# Format / 형식: hhs-<issue> <type>: <description>
+# Example / 예:  hhs-13 chore: add commit-msg hook
+#
+# Setup / 설정: git config core.hooksPath .githooks
+
+set -euo pipefail
+
+# Git passes the path of the commit message file as the first argument
+# Git은 커밋 메시지 파일 경로를 첫 번째 인자로 넘깁니다
+msg_file="$1"
+
+# First line that is not empty and not a comment (#) is the subject
+# 비어 있지 않고 주석(#)이 아닌 첫 줄이 제목입니다
+subject="$(grep -v -e '^#' -e '^[[:space:]]*$' "$msg_file" | head -n 1 || true)"
+
+# Allow messages that Git generates itself
+# Git이 직접 만드는 메시지는 통과
+if [[ "$subject" =~ ^(Merge|Revert|fixup!|squash!|amend!) ]]; then
+    exit 0
+fi
+
+# Current branch name ("HEAD" when detached, e.g. during a rebase)
+# 현재 브랜치 이름 (rebase 중처럼 detached 상태면 "HEAD")
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo HEAD)"
+
+# Example to show in hints: use the branch's issue number if it has one
+# 힌트에 보여 줄 예시: 브랜치에 이슈 번호가 있으면 그 번호 사용
+branch_issue=""
+if [[ "$branch" =~ hhs-([0-9]+) ]]; then
+    branch_issue="${BASH_REMATCH[1]}"
+fi
+example="hhs-${branch_issue:-<issue>} chore: describe the change"
+
+fail() {
+    echo "" >&2
+    echo "✖ Commit rejected / 커밋 거절: $1" >&2
+    echo "" >&2
+    echo "  Your message / 입력한 메시지: ${subject:-<empty / 비어 있음>}" >&2
+    echo "  Format / 형식:                hhs-<issue> <type>: <description>" >&2
+    echo "  Types / 타입:                 feat, fix, chore, ci, docs, test" >&2
+    echo "  Example / 예:                 $example" >&2
+    echo "" >&2
+    exit 1
+}
+
+# 1. No direct commits to develop or master
+# 1. develop, master에 직접 커밋 금지
+if [[ "$branch" == "develop" || "$branch" == "master" ]]; then
+    fail "do not commit directly to ${branch}; use a feature branch / ${branch}에 직접 커밋하지 말고 기능 브랜치를 쓰세요"
+fi
+
+# 2. Check the format
+# 2. 형식 검사
+pattern='^hhs-([0-9]+) (feat|fix|chore|ci|docs|test)(\([a-z0-9-]+\))?!?: .+'
+if [[ ! "$subject" =~ $pattern ]]; then
+    fail "invalid format / 형식이 맞지 않습니다"
+fi
+msg_issue="${BASH_REMATCH[1]}"
+
+# 3. The issue number must match the branch (skip when the branch has no number)
+# 3. 이슈 번호가 브랜치와 같아야 함 (브랜치에 번호가 없으면 건너뜀)
+if [[ -n "$branch_issue" && "$msg_issue" != "$branch_issue" ]]; then
+    fail "issue number hhs-${msg_issue} does not match branch ${branch} / 이슈 번호 hhs-${msg_issue}가 브랜치 ${branch}와 다릅니다"
+fi
+
+exit 0
